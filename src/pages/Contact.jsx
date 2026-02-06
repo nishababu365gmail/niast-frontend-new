@@ -1,6 +1,7 @@
 import { useState } from "react";
-//import { api } from "../services/api";
-import api from "../services/api";
+import { motion } from "framer-motion";
+import api  from "../services/api";
+
 export default function Contact() {
   const [form, setForm] = useState({
     name: "",
@@ -22,7 +23,7 @@ export default function Contact() {
       await api.post("/enquiries", form);
       alert("Thank you! We will contact you shortly.");
       setForm({ name: "", email: "", message: "" });
-    } catch (err) {
+    } catch {
       alert("Something went wrong. Please try again.");
     } finally {
       setLoading(false);
@@ -30,65 +31,119 @@ export default function Contact() {
   };
 
   return (
-    <section className="py-16 bg-gray-50">
-      <div className="max-w-xl mx-auto px-6">
-        <h1 className="text-3xl font-bold mb-6 text-center">
-          Contact Us
-        </h1>
+    <section className="bg-slate-50 py-20">
+      <div className="max-w-6xl mx-auto px-6">
 
-        <form
-          onSubmit={handleSubmit}
-          className="bg-white p-6 rounded shadow"
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="max-w-2xl mb-12"
         >
-          <div className="mb-4">
-            <label className="block text-sm font-medium mb-1">
-              Name
-            </label>
-            <input
-              name="name"
-              value={form.name}
-              onChange={handleChange}
-              required
-              className="w-full border rounded px-3 py-2 focus:outline-none focus:ring focus:ring-blue-300"
-            />
-          </div>
+          <h1 className="text-4xl font-bold mb-4">
+            Get in Touch
+          </h1>
+          <p className="text-slate-600">
+            Have questions about our courses or training programs?
+            Fill out the form and we’ll get back to you shortly.
+          </p>
+        </motion.div>
 
-          <div className="mb-4">
-            <label className="block text-sm font-medium mb-1">
-              Email
-            </label>
-            <input
-              type="email"
-              name="email"
-              value={form.email}
-              onChange={handleChange}
-              required
-              className="w-full border rounded px-3 py-2 focus:outline-none focus:ring focus:ring-blue-300"
-            />
-          </div>
+        {/* Content */}
+        <div className="grid lg:grid-cols-3 gap-10">
 
-          <div className="mb-6">
-            <label className="block text-sm font-medium mb-1">
-              Message
-            </label>
-            <textarea
-              name="message"
-              value={form.message}
-              onChange={handleChange}
-              rows="4"
-              required
-              className="w-full border rounded px-3 py-2 focus:outline-none focus:ring focus:ring-blue-300"
-            />
-          </div>
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition disabled:opacity-60"
+          {/* Form */}
+          <motion.form
+            onSubmit={handleSubmit}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="lg:col-span-2 bg-white p-8 rounded-xl shadow-sm"
           >
-            {loading ? "Sending..." : "Send Enquiry"}
-          </button>
-        </form>
+            <div className="grid md:grid-cols-2 gap-6 mb-6">
+              <div>
+                <label className="block text-sm font-medium mb-2">
+                  Name
+                </label>
+                <input
+                  name="name"
+                  value={form.name}
+                  onChange={handleChange}
+                  required
+                  className="w-full border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium mb-2">
+                  Email
+                </label>
+                <input
+                  type="email"
+                  name="email"
+                  value={form.email}
+                  onChange={handleChange}
+                  required
+                  className="w-full border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+              </div>
+            </div>
+
+            <div className="mb-8">
+              <label className="block text-sm font-medium mb-2">
+                Message
+              </label>
+              <textarea
+                name="message"
+                value={form.message}
+                onChange={handleChange}
+                rows="5"
+                required
+                className="w-full border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition disabled:opacity-60"
+            >
+              {loading ? "Sending..." : "Send Enquiry"}
+            </button>
+          </motion.form>
+
+          {/* Contact Info */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="bg-white p-8 rounded-xl shadow-sm"
+          >
+            <h3 className="font-semibold text-lg mb-4">
+              Contact Information
+            </h3>
+
+            <p className="text-sm text-slate-600 mb-4">
+              You can also reach us directly:
+            </p>
+
+            <div className="space-y-3 text-sm">
+              <p>📍 Thrissur, India</p>
+              <p>📞 +91 9526671964</p>
+              <p>✉️ nishababu365@gmail.com</p>
+            </div>
+
+            <a
+              href="https://wa.me/919526671964"
+              target="_blank"
+              className="mt-6 inline-block w-full text-center bg-green-500 text-white py-3 rounded-lg font-semibold hover:bg-green-600 transition"
+            >
+              Chat on WhatsApp
+            </a>
+          </motion.div>
+
+        </div>
       </div>
     </section>
   );
